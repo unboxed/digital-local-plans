@@ -70,3 +70,7 @@ gem "rubyzip"
 gem "solid_queue", "~> 1.7"
 
 gem "mission_control-jobs", "~> 1.3"
+
+gem "aws-sdk-rails", "~> 5"
+
+gem "aws-actionmailer-ses", "~> 1"

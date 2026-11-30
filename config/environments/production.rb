@@ -59,12 +59,15 @@ Rails.application.configure do
   config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
   config.mission_control.jobs.http_basic_auth_password = ENV["MISSION_CONTROL_PASSWORD"]
 
-  # Ignore bad email addresses and do not raise email delivery errors.
-  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
+  # Send emails through Amazon SES. Credentials come from the EC2 instance's IAM role.
+  config.action_mailer.delivery_method = :ses_v2
+  config.action_mailer.ses_v2_settings = {region: ENV.fetch("AWS_REGION", "eu-west-2")}
+
+  # Raise delivery errors so failed sends show up in Solid Queue / Mission Control.
+  config.action_mailer.raise_delivery_errors = true
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = {host: "example.com"}
+  config.action_mailer.default_url_options = {host: ENV.fetch("APP_HOST", "digital-local-plan.services"), protocol: "https"}
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {
