@@ -77,7 +77,13 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+
 production:
-  <<: *default
-  database: digital_local_plan_production
-  url: <%= ENV.fetch('DATABASE_URL', '') %>
+  primary: &primary_production
+    <<: *default
+    database: digital_local_plan_production
+    url: <%= ENV.fetch('DATABASE_URL', '') %>
+  queue:
+    <<: *primary_production
+    database: app_production_queue
+    migrations_paths: db/queue_migrate
