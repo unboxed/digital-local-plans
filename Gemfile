@@ -68,3 +68,5 @@ gem "csv"
 gem "rubyzip"
 
 gem "solid_queue", "~> 1.7"
+
+gem "mission_control-jobs", "~> 1.3"
