@@ -23,5 +23,6 @@ Rails.application.routes.draw do
 
   resources :timetable_events, only: %i[edit update]
 
+  mount MissionControl::Jobs::Engine, at: "/jobs"
   mount DlpAdmin::Engine, at: "/admin", as: :dlp_admin
 end
