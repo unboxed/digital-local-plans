@@ -18,10 +18,19 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "db") %>
+  port: 5432
+  username: <%= ENV.fetch("DB_USER", "postgres") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
 
 development:
-  <<: *default
-  database: digital_local_plan_development
+  primary:
+    <<: *default
+    database: digital_local_plan_development
+  queue:
+    <<: *default
+    database: digital_local_plan_development_queue
+    migrations_paths: db/queue_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -85,5 +94,7 @@ production:
     url: <%= ENV.fetch('DATABASE_URL', '') %>
   queue:
     <<: *primary_production
-    database: app_production_queue
+    database: digital_local_plan_production_queue
     migrations_paths: db/queue_migrate
+
+
