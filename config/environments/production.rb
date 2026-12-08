@@ -68,7 +68,7 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = {host: ENV.fetch("APP_HOST", "digital-local-plan.services"), protocol: "https"}
-  config.action_mailer.default_options = {from: ENV.fetch("MAILER_FROM", "no-reply@digital-local-plan.services")}
+  config.action_mailer.default_options = {from: "no-reply@#{config.action_mailer.default_url_options[:host]}"}
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {
