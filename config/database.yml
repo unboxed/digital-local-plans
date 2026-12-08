@@ -21,13 +21,8 @@ default: &default
   url: <%= ENV.fetch("DATABASE_URL", "db") %>
 
 development:
-  primary:
-    <<: *default
-    database: digital_local_plan_development
-  queue:
-    <<: *default
-    database: digital_local_plan_development_queue
-    migrations_paths: db/queue_migrate
+  <<: *default
+  database: digital_local_plan_development
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -85,11 +80,6 @@ test:
 #
 
 production:
-  primary: &primary_production
-    <<: *default
-    database: digital_local_plan_production
-    url: <%= ENV.fetch('DATABASE_URL', '') %>
-  queue:
-    <<: *primary_production
-    database: digital_local_plan_production_queue
-    migrations_paths: db/queue_migrate
+  <<: *default
+  database: digital_local_plan_production
+  url: <%= ENV.fetch('DATABASE_URL', '') %>
