@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  default "X-SES-CONFIGURATION-SET" => ENV["SES_CONFIGURATION_SET"] if ENV["SES_CONFIGURATION_SET"]
   layout "mailer"
 end
