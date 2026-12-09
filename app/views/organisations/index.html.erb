@@ -1,0 +1,42 @@
+<% if notice %>
+  <p><%= notice %></p>
+<% end %>
+
+<h1>Organisations</h1>
+
+<dl>
+  <dt>Total</dt>
+  <dd><%= @organisations.size %></dd>
+
+  <dt>Active</dt>
+  <dd><%= @active_count %></dd>
+
+  <dt>Last updated</dt>
+  <dd><%= @last_updated_at ? "#{time_ago_in_words(@last_updated_at)} ago (#{l(@last_updated_at, format: :long)})" : "Never" %></dd>
+</dl>
+
+<%= button_to "Import from planning.data now", import_organisations_path %>
+<p><%= link_to "View job status", mission_control_jobs_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Reference</th>
+      <th>LPA code</th>
+      <th>End date</th>
+      <th>Updated</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @organisations.each do |organisation| %>
+      <tr>
+        <td><%= organisation.name %></td>
+        <td><%= organisation.reference %></td>
+        <td><%= organisation.local_planning_authority %></td>
+        <td><%= organisation.end_date %></td>
+        <td><%= time_ago_in_words(organisation.updated_at) %> ago</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
