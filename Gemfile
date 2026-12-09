@@ -74,3 +74,7 @@ gem "mission_control-jobs", "~> 1.3"
 gem "aws-sdk-rails", "~> 5"
 
 gem "aws-actionmailer-ses", "~> 1"
+
+group :test do
+  gem "webmock"
+end

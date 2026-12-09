@@ -42,7 +42,6 @@ Rails.application.configure do
 
   # Use Solid Queue in development.
   config.active_job.queue_adapter = :solid_queue
-  config.solid_queue.connects_to = {database: {writing: :queue}}
 
   # Mission control auth.
   config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
