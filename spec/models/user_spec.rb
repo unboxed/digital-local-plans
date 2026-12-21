@@ -84,4 +84,23 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe "password" do
+    let(:organisation) { create(:organisation) }
+
+    it "is not required for an account request" do
+      user = described_class.new(email: "request@example.gov.uk", organisation:)
+
+      expect(user).to be_valid
+    end
+
+    it "is validated once one is being set" do
+      user = create(:user, :pending_approval, password: nil, organisation:)
+      user.password = "short"
+      user.password_confirmation = "short"
+
+      expect(user).not_to be_valid
+      expect(user.errors[:password]).to be_present
+    end
+  end
 end

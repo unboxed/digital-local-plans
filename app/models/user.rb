@@ -27,4 +27,12 @@ class User < ApplicationRecord
   def inactive_message
     approved? ? super : :not_approved
   end
+
+  # Devise: account requests have no password; one is set after approval.
+  # Once a password is being set, Devise's normal checks apply.
+  def password_required?
+    return false if encrypted_password.blank? && password.nil? && password_confirmation.nil?
+
+    super
+  end
 end

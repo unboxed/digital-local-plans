@@ -15,6 +15,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:organisation_id])
+    # Account requests: organisation and email only
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:organisation_id], except: %i[password password_confirmation])
   end
 end
