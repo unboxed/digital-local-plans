@@ -1,0 +1,35 @@
+<%= content_for :page_title, "Account requests" %>
+
+<h1 class="govuk-heading-l">Account requests</h1>
+
+<% if @users.any? %>
+  <table class="govuk-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Email address</th>
+        <th scope="col" class="govuk-table__header">Organisation</th>
+        <th scope="col" class="govuk-table__header">Requested</th>
+        <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      <% @users.each do |user| %>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><%= user.email %></td>
+          <td class="govuk-table__cell"><%= user.organisation.name %></td>
+          <td class="govuk-table__cell"><%= l(user.created_at, format: :long) %></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">
+            <%= button_to approve_account_request_path(user),
+                  method: :patch,
+                  class: "govuk-button govuk-!-margin-bottom-0",
+                  data: { module: "govuk-button" } do %>
+              Approve<span class="govuk-visually-hidden"> <%= user.email %></span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="govuk-body">There are no account requests waiting for approval.</p>
+<% end %>

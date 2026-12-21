@@ -1,5 +1,9 @@
 # frozen_string_literal: true
 
 DlpAdmin::Engine.routes.draw do
-  get "/", to: ->(env) { [200, {}, ["hello world"]] }
+  root "account_requests#index"
+
+  resources :account_requests, path: "account-requests", only: :index do
+    patch :approve, on: :member
+  end
 end
