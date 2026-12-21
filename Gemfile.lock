@@ -173,7 +173,7 @@ GEM
       activesupport (>= 6.1.4.4)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    image_processing (2.2.2)
+    image_processing (2.3.1)
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -467,7 +467,7 @@ DEPENDENCIES
   faker
   govuk-components
   govuk_design_system_formbuilder
-  image_processing (~> 2.2)
+  image_processing (~> 2.3)
   jbuilder
   jsbundling-rails
   mission_control-jobs (~> 1.3)
