@@ -27,6 +27,10 @@ Rails.application.routes.draw do
 
   resources :timetable_events, only: %i[edit update]
 
-  mount MissionControl::Jobs::Engine, at: "/jobs"
-  mount DlpAdmin::Engine, at: "/admin", as: :dlp_admin
+  # Admin only. Signed-out users are sent to sign in;
+  # signed-in users who aren't admins get a 404.
+  authenticate :user, ->(user) { user.admin? } do
+    mount MissionControl::Jobs::Engine, at: "/jobs"
+    mount DlpAdmin::Engine, at: "/admin", as: :dlp_admin
+  end
 end

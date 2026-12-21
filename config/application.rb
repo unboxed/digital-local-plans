@@ -32,6 +32,8 @@ module DigitalLocalPlan
 
     config.action_view.default_form_builder = GOVUKDesignSystemFormBuilder::FormBuilder
 
+    config.mission_control.jobs.http_basic_auth_enabled = false
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
