@@ -16,7 +16,7 @@ if Rails.env.development?
   end
 
   User.find_or_create_by!(email: "dev@unboxedconsulting.com") do |user|
-    user.password = "dev"
+    user.password = "developer"
     user.organisation = unboxed
     user.admin = true
   end

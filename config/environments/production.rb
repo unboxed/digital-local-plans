@@ -55,8 +55,8 @@ Rails.application.configure do
   config.active_job.queue_adapter = :solid_queue
 
   # Mission Control auth.
-  config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
-  config.mission_control.jobs.http_basic_auth_password = ENV["MISSION_CONTROL_PASSWORD"]
+  # config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
+  # config.mission_control.jobs.http_basic_auth_password = ENV["MISSION_CONTROL_PASSWORD"]
 
   # Send emails through Amazon SES. Credentials come from the EC2 instance's IAM role.
   config.action_mailer.delivery_method = :ses_v2

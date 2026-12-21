@@ -44,8 +44,8 @@ Rails.application.configure do
   config.active_job.queue_adapter = :solid_queue
 
   # Mission control auth.
-  config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
-  config.mission_control.jobs.http_basic_auth_password = ENV["MISSION_CONTROL_PASSWORD"]
+  # config.mission_control.jobs.http_basic_auth_user = ENV["MISSION_CONTROL_USER"]
+  # config.mission_control.jobs.http_basic_auth_password = ENV["MISSION_CONTROL_PASSWORD"]
 
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = {host: "localhost", port: 3000}
