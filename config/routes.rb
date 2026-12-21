@@ -16,7 +16,7 @@ Rails.application.routes.draw do
 
   get "home", to: "home#index"
 
-  devise_for :users, controllers: { registrations: "users/registrations" }
+  devise_for :users, controllers: {registrations: "users/registrations"}
 
   resources :timetables do
     resource :timetable_exports, only: %i[show]

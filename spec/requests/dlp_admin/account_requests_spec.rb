@@ -30,9 +30,7 @@ RSpec.describe "Admin account requests", type: :request do
 
     it "emails the user a link to set their password" do
       expect { patch "/admin/account-requests/#{pending_user.id}/approve" }
-        .to have_enqueued_mail(UserMailer, :account_approved)
-
-      expect(pending_user.reload.reset_password_token).to be_present
+        .to have_enqueued_mail(UserMailer, :account_approved).with(params: {user: pending_user}, args: [])
     end
 
     it "returns not found for a user who is already approved" do

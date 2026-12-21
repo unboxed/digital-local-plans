@@ -9,10 +9,7 @@ module DlpAdmin
     def approve
       user = ::User.pending_approval.find(params[:id])
       user.approve!
-
-      # Devise's protected method: stores the hashed token and returns the raw one for the link
-      token = user.send(:set_reset_password_token)
-      ::UserMailer.with(user:, token:).account_approved.deliver_later
+      ::UserMailer.with(user:).account_approved.deliver_later
 
       redirect_to account_requests_path, notice: "#{user.email} has been approved and sent a link to set their password"
     end
