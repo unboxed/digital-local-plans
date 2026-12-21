@@ -24,11 +24,9 @@
         <% end %>
       <% end %>
 
-      <div class="app-container-outline">
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-one-half">
-            <%= render "form", f: f, timetable_event: @timetable_event %>
-          </div>
+      <div class="app-container-outline govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <%= render "form", f: f, timetable_event: @timetable_event %>
         </div>
       </div>
 
