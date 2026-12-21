@@ -5,5 +5,9 @@ FactoryBot.define do
     sequence(:email) { |n| "user#{n}@example.com" }
     password { "password123" }
     association :organisation
+
+    trait :admin do
+      admin { true }
+    end
   end
 end

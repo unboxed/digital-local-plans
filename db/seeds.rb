@@ -9,3 +9,15 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+if Rails.env.development?
+  unboxed = Organisation.find_or_create_by!(name: "Unboxed") do |organisation|
+    organisation.email = "dlp@unboxed.co"
+  end
+
+  User.find_or_create_by!(email: "dev@unboxedconsulting.com") do |user|
+    user.password = "dev"
+    user.organisation = unboxed
+    user.admin = true
+  end
+end
