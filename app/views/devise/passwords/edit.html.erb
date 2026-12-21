@@ -1,0 +1,36 @@
+<%= content_for :page_title, "Set your password" %>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <div class="app-page-header">
+      <div class="app-page-header__title-row govuk-!-margin-bottom-6">
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Set your password</h1>
+      </div>
+    </div>
+
+    <%= form_with model: resource, scope: resource_name, url: password_path(resource_name), method: :put do |f| %>
+      <%= f.govuk_error_summary %>
+
+      <%= f.hidden_field :reset_password_token %>
+
+      <div class="app-container-outline">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <%= f.govuk_password_field :password,
+                  label: { text: "New password", size: "m" },
+                  hint: (@minimum_password_length ? { text: "Must be at least #{@minimum_password_length} characters" } : {}),
+                  autocomplete: "new-password",
+                  autofocus: true %>
+
+            <%= f.govuk_password_field :password_confirmation,
+                  label: { text: "Confirm new password", size: "m" },
+                  autocomplete: "new-password" %>
+          </div>
+        </div>
+        <%= f.govuk_submit "Set password" %>
+      </div>
+    <% end %>
+
+    <%= render "devise/shared/links" %>
+  </div>
+</div>
