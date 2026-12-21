@@ -36,8 +36,6 @@
     <%= render "application/header" %>
 
     <div class="bops-fullwidth-container">
-      <%= render SidebarComponent.new(current_path: request.path) %>
-
       <main class="govuk-main-wrapper" id="main-content">
         <%= yield(:before_content) %>
         <div class="govuk-grid-row">
