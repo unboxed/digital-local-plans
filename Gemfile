@@ -78,3 +78,5 @@ gem "aws-actionmailer-ses", "~> 1"
 group :test do
   gem "webmock"
 end
+
+gem "audited", "~> 5.8"
