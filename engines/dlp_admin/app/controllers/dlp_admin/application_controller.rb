@@ -7,9 +7,9 @@ module DlpAdmin
     # The shared layout uses main app route helpers (e.g. home_path).
     # Inside the engine those don't exist, so fall back to main_app for them.
     helper do
-      def method_missing(name, *args, **kwargs, &block)
+      def method_missing(name, *args, **kwargs)
         if main_app_route_helper?(name)
-          main_app.public_send(name, *args, **kwargs, &block)
+          main_app.public_send(name, *args, **kwargs)
         else
           super
         end

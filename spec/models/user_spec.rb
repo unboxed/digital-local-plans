@@ -102,5 +102,14 @@ RSpec.describe User, type: :model do
       expect(user).not_to be_valid
       expect(user.errors[:password]).to be_present
     end
+
+    it "rejects a blank password when one is being set" do
+      user = create(:user, :pending_approval, password: nil, organisation:)
+      user.password = ""
+      user.password_confirmation = ""
+
+      expect(user).not_to be_valid
+      expect(user.errors[:password]).to be_present
+    end
   end
 end
