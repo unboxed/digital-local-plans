@@ -79,8 +79,8 @@ class EditTimetableEventForm
     errors.any? || (warnings.any? && warnings_confirmed != "true")
   end
 
-  def relevant_to?(event, gap)
-    gap[:from_key] == event.plan_event || gap[:to_key] == event.plan_event
+  def relevant_to?(event, details)
+    details.values_at(:plan_event, :from_key, :to_key).include?(event.plan_event)
   end
 
   def parse_date(year, month, day)
