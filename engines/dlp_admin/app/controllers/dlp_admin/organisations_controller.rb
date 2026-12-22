@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 module DlpAdmin
   class OrganisationsController < ApplicationController
     def index
