@@ -1,0 +1,62 @@
+<%= content_for :page_title, "Organisations" %>
+
+<% if notice %>
+  <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+    <div class="govuk-notification-banner__header">
+      <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+    </div>
+    <div class="govuk-notification-banner__content">
+      <p class="govuk-notification-banner__heading"><%= notice %></p>
+    </div>
+  </div>
+<% end %>
+
+<h1 class="govuk-heading-l">Organisations</h1>
+
+<%= render "dlp_admin/shared/navigation" %>
+
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Total</dt>
+    <dd class="govuk-summary-list__value"><%= @organisations.size %></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Active</dt>
+    <dd class="govuk-summary-list__value"><%= @active_count %></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Last updated</dt>
+    <dd class="govuk-summary-list__value"><%= @last_updated_at ? "#{time_ago_in_words(@last_updated_at)} ago (#{l(@last_updated_at, format: :long)})" : "Never" %></dd>
+  </div>
+</dl>
+
+<%= button_to "Import from planning.data now", import_organisations_path,
+      class: "govuk-button",
+      data: { module: "govuk-button" } %>
+
+<p class="govuk-body">
+  <%= link_to "View job status", main_app.mission_control_jobs_path, class: "govuk-link" %>
+</p>
+
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Name</th>
+      <th scope="col" class="govuk-table__header">Reference</th>
+      <th scope="col" class="govuk-table__header">LPA code</th>
+      <th scope="col" class="govuk-table__header">End date</th>
+      <th scope="col" class="govuk-table__header">Updated</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <% @organisations.each do |organisation| %>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell"><%= organisation.name %></td>
+        <td class="govuk-table__cell"><%= organisation.reference %></td>
+        <td class="govuk-table__cell"><%= organisation.local_planning_authority %></td>
+        <td class="govuk-table__cell"><%= organisation.end_date %></td>
+        <td class="govuk-table__cell"><%= time_ago_in_words(organisation.updated_at) %> ago</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
