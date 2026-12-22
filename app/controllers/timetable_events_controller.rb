@@ -21,7 +21,7 @@ class TimetableEventsController < ApplicationController
       redirect_to timetables_path(current_organisation.current_timetable)
       flash[:success] = "#{@event_name} updated"
     else
-      flash.now[:warning] = ["Some dates do not meet requirements", *@event_form.warnings] if @event_form.warnings.any?      
+      flash.now[:warning] = ["Some dates do not meet requirements", *@event_form.warnings] if @event_form.warnings.any?
       @status = status
       @milestones = [@timetable_event.previous_milestone, @timetable_event.next_milestone].compact
       render :edit, status: :unprocessable_content
