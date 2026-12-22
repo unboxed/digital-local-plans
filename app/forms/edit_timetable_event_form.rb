@@ -8,12 +8,13 @@ class EditTimetableEventForm
     :entry_date_day, :entry_date_month, :entry_date_year,
     :reference, :notes, :warnings_confirmed
 
-  validates :reference, presence: true
+  validates :reference, presence: {message: "Enter a reference"}
 
   validate :validate_event_date
   validate :validate_entry_date
   validate :validate_actual_date
   validate :validate_future_and_max_dates
+  validate :validate_reference_is_unique
 
   def self.build_from_event(event)
     new(
@@ -32,6 +33,7 @@ class EditTimetableEventForm
   end
 
   def save(event)
+    @event = event
     return false if invalid?
 
     ActiveRecord::Base.transaction do
@@ -123,6 +125,14 @@ class EditTimetableEventForm
 
     if date.year > 2050
       errors.add(:event_date, :too_far_in_future)
+    end
+  end
+
+  def validate_reference_is_unique
+    return if reference.blank? || @event.nil?
+
+    if TimetableEvent.where.not(id: @event.id).exists?(reference:)
+      errors.add(:reference, "Enter a unique reference")
     end
   end
 end

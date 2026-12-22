@@ -133,7 +133,7 @@ RSpec.describe EditTimetableEventForm, type: :model do
   end
 
   describe "#save" do
-    let(:event) { instance_double(TimetableEvent, plan_event: "scoping-consultation-start", timetable:) }
+    let(:event) { instance_double(TimetableEvent, id: 1, plan_event: "scoping-consultation-start", timetable:) }
     let(:timetable) { instance_double(Timetable, timetable_events:) }
     let(:timetable_events) { double("timetable_events") }
     let(:timetable_errors) { ActiveModel::Errors.new(timetable) }
@@ -158,6 +158,22 @@ RSpec.describe EditTimetableEventForm, type: :model do
           )
 
           expect(form.save(event)).to be(true)
+        end
+      end
+
+      context "and another event already has the reference" do
+        let(:relation) { double("relation") }
+        let(:other_events) { double("other_events", exists?: true) }
+
+        before do
+          allow(TimetableEvent).to receive(:where).and_return(relation)
+          allow(relation).to receive(:not).with(id: event.id).and_return(other_events)
+        end
+
+        it "returns false and adds the error to the form" do
+          expect(event).not_to receive(:update!)
+          expect(form.save(event)).to be(false)
+          expect(form.errors[:reference]).to include("Enter a unique reference")
         end
       end
 

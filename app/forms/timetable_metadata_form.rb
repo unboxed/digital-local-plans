@@ -28,6 +28,7 @@ class TimetableMetadataForm
 
   validate :end_year_not_before_start_year
   validate :end_year_in_future
+  validate :validate_reference_is_unique
 
   def self.build_from_timetable(timetable)
     new(
@@ -44,6 +45,7 @@ class TimetableMetadataForm
   end
 
   def save(timetable)
+    @timetable = timetable
     return false unless valid?
 
     timetable.assign_attributes(attributes)
@@ -67,5 +69,13 @@ class TimetableMetadataForm
     return if period_end_year >= period_start_year
 
     errors.add(:period_end_year, "Plan period end year must be the same as or after the start year")
+  end
+
+  def validate_reference_is_unique
+    return if reference.blank? || @timetable.nil?
+
+    if Timetable.where.not(id: @timetable.id).exists?(reference:)
+      errors.add(:reference, "Enter a unique reference")
+    end
   end
 end
