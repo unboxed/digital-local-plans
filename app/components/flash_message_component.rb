@@ -29,7 +29,7 @@ class FlashMessageComponent < ApplicationComponent
 
   def body
     if messages.is_a?(Array) && messages.count >= 2
-      tag.p(messages[1].html_safe, class: "govuk-body")
+      safe_join(messages.drop(1).map { |message| tag.p(message.html_safe, class: "govuk-body") })
     end
   end
 
