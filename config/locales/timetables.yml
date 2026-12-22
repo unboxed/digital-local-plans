@@ -2,3 +2,6 @@ en:
   timetables:
     warnings:
       insufficient_gap: "%{to_name} should come at least %{gap_label} after %{from_name}"
+      non_working_day:
+        weekend: "%{milestone_name} is on a weekend"
+        bank_holiday: "%{milestone_name} is on a bank holiday"
