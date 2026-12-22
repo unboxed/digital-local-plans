@@ -15,11 +15,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_163820) do
   enable_extension "pg_catalog.plpgsql"
 
   create_table "audits", force: :cascade do |t|
-    t.integer "auditable_id"
+    t.bigint "auditable_id"
     t.string "auditable_type"
-    t.integer "associated_id"
+    t.bigint "associated_id"
     t.string "associated_type"
-    t.integer "user_id"
+    t.bigint "user_id"
     t.string "user_type"
     t.string "username"
     t.string "action"
