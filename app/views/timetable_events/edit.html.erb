@@ -11,8 +11,7 @@
           <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Add or change plan milestones</h1>
           <%= govuk_tag(text: @status[:text], colour: @status[:colour]) %>
         </div>
-        <p class="govuk-body govuk-hint">The whole process should take no longer than 30 months.</p>
-      </div>
+        <p class="govuk-body govuk-hint govuk-!-margin-bottom-8">Enter or edit milestones for your plan. This tool includes milestones based on the <%= govuk_link_to("local plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %>. Once you've exported a CSV, you can add additional milestones.</p>      </div>
 
       <h2 class="govuk-heading-m"><%= @event_name %></h2>
 
@@ -39,5 +38,16 @@
         <%= govuk_link_to "Cancel", timetables_path(@timetable_event.timetable) %>
       </div>
     <% end %>
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+    <aside class="app-guidance" aria-labelledby="guidance-title">
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="guidance-title">Guidance for this step</h2>
+      <p class="govuk-body"><%= govuk_link_to("Publish your plan data: plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %></p>
+      <p class="govuk-body-s">What to enter for each milestone, including planned and actual dates.</p>
+      <p class="govuk-body"><%= govuk_link_to("Creating a plan timetable", "https://www.gov.uk/guidance/creating-a-plan-timetable", new_tab: true) %></p>
+      <p class="govuk-body-s">The milestones your timetable must include, and when to update it.</p>
+      <p class="govuk-body-s">From GOV.UK</p>
+    </aside>
   </div>
 </div>

@@ -1,4 +1,4 @@
-<%= f.govuk_text_field :reference, label: { text: 'Reference', size: 'm' }, hint: { text: 'This is created automatically.' } %>
+<%= f.govuk_text_field :reference, label: { text: 'Reference', size: 'm' }, hint: { text: 'This reference is generated automatically to avoid duplication.' } %>
 
 <%= f.govuk_text_field :plan_reference, label: { text: 'Plan reference', size: 'm' }, hint: { text: 'This is the reference of the plan this event belongs to'}, value: "#{timetable_event.plan}", disabled: true %>
 

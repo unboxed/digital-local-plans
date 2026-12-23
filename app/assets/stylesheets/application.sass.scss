@@ -61,3 +61,8 @@
 .govuk-notification-banner__content > .govuk-body {
   max-width: none;
 }
+
+.app-guidance {
+  padding-top: govuk-spacing(3);
+  border-top: 5px solid $govuk-brand-colour;
+}

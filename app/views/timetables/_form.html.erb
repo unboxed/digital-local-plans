@@ -14,12 +14,19 @@
 
         <%= f.govuk_text_area :description,
               label: { text: "Description", size: "m" },
-              hint: { text: "Enter a short description of the matters that the plan is to deal with." } %>
+              hint: { text: "Enter a short description of the plan. This is part of the local plan dataset. For example,  'The new local plan will set out how Bristol will develop up to 2040.'" } %>
 
         <%= f.govuk_text_field :local_planning_authorities,
               label: { text: "Local planning authorities", size: "m" },
               hint: -> {
                 safe_join([
+                  tag.p(class: "govuk-body govuk-hint govuk-!-margin-bottom-2") do
+                    safe_join([
+                      "A GSS (Government Statistical Service) code is a geocode maintained by the Office for National Statistics. It uniquely identifies an area for official data and mapping. ",
+                      govuk_link_to("Find the code for your local authority", "https://www.planning.data.gov.uk/entity/?dataset=local-planning-authority", new_tab: true),
+                      "."
+                    ])
+                  end,
                   tag.p("Enter the GSS code for the local planning authority area that this plan covers. For a joint plan, enter each GSS code separated by a semi-colon. For example:",
                         class: "govuk-body govuk-hint govuk-!-margin-bottom-2"),
                   tag.ul(class: "govuk-list govuk-list--bullet govuk-hint govuk-!-margin-bottom-0") do
@@ -41,11 +48,11 @@
 
         <%= f.govuk_text_field :documentation_url,
               label: { text: "Documentation URL", size: "m" },
-              hint: { text: "Enter the URL of the webpage which links to your main or core plan document." } %>
+              hint: { text: "Enter the URL of the webpage where your main local plan information will be made available. If you do not yet have this URL, you can add it later." } %>
 
         <%= f.govuk_text_field :document_url,
               label: { text: "Document URL", size: "m" },
-              hint: { text: "Enter the URL for the relevant plan document, which is usually a hosted PDF file." } %>
+              hint: { text: "Enter the URL for the relevant plan document, which is usually a hosted PDF file. If you do not yet have this URL, you can add it later." } %>
 
         <%= f.govuk_text_area :notes,
               label: { text: "Notes", size: "m" },
