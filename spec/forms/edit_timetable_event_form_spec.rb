@@ -227,6 +227,32 @@ RSpec.describe EditTimetableEventForm, type: :model do
           end
         end
       end
+
+      context "and there is a non-working day warning" do
+        let(:warning) do
+          Timetables::NonWorkingDayValidator::Warning.new(
+            plan_event:, milestone_name: "Start Scoping Consultation", reason: :weekend
+          )
+        end
+        let(:timetable_warnings) { [warning] }
+
+        context "for this event" do
+          let(:plan_event) { "scoping-consultation-start" }
+
+          it "returns false and exposes the warning" do
+            expect(form.save(event)).to be(false)
+            expect(form.warnings).to eq([warning.message])
+          end
+        end
+
+        context "for another event" do
+          let(:plan_event) { "scoping-consultation-end" }
+
+          it "ignores the warning and returns true" do
+            expect(form.save(event)).to be(true)
+          end
+        end
+      end
     end
 
     context "when the form is invalid" do

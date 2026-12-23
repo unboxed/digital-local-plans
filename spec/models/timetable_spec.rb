@@ -81,7 +81,7 @@ RSpec.describe Timetable, type: :model do
 
     before do
       timetable.timetable_events.find_by!(plan_event: "scoping-consultation-start").update!(event_date: Date.new(2030, 11, 1))
-      timetable.timetable_events.find_by!(plan_event: "scoping-consultation-end").update!(event_date: Date.new(2030, 11, 3))
+      timetable.timetable_events.find_by!(plan_event: "scoping-consultation-end").update!(event_date: Date.new(2030, 11, 4))
       timetable.timetable_events.reload
     end
 
@@ -99,6 +99,19 @@ RSpec.describe Timetable, type: :model do
 
       expect(timetable.errors.full_messages).to include(message)
       expect(timetable.warnings).to be_empty
+    end
+  end
+
+  describe "non-working day validation" do
+    let(:timetable) { create(:timetable, :with_required_events) }
+
+    it "adds a warning, not an error, when an event is on a weekend" do
+      timetable.timetable_events.find_by!(plan_event: "scoping-consultation-start").update!(event_date: Date.new(2030, 11, 2))
+      timetable.timetable_events.reload
+      timetable.valid?(:update)
+
+      expect(timetable.errors).to be_empty
+      expect(timetable.warnings.map(&:message)).to include("Start Scoping Consultation is on a weekend")
     end
   end
 end

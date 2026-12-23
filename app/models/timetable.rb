@@ -19,6 +19,7 @@ class Timetable < ApplicationRecord
   validates_with Timetables::MilestoneGapValidator, warning: true, on: :update, if: :draft?
 
   validates_with Timetables::MilestoneChronologyValidator, on: :update
+  validates_with Timetables::NonWorkingDayValidator, on: :update
 
   validates :status, presence: true
 
