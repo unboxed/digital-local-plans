@@ -49,8 +49,9 @@
       <p class="govuk-body-s">The milestones your timetable must include, and when to update it.</p>
       <p class="govuk-body-s">From GOV.UK</p>
     </aside>
+
+    <div class="govuk-!-margin-top-6">
+      <%= render "timetable_events/history", audits: @audits %>
+    </div>
   </div>
 </div>
-
-<%= render "timetable_events/history", audits: @audits %>
-
