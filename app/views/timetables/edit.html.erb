@@ -11,4 +11,15 @@
 
     <%= render "form", form: @form, url: timetable_path(@timetable), method: :patch %>
   </div>
+
+  <div class="govuk-grid-column-one-third">
+    <aside class="app-guidance" aria-labelledby="guidance-title">
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="guidance-title">Guidance for this step</h2>
+      <p class="govuk-body"><%= govuk_link_to("Publish your plan data: plan dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-dataset", new_tab: true) %></p>
+      <p class="govuk-body-s">What to enter in each field, and which fields you must fill in.</p>
+      <p class="govuk-body"><%= govuk_link_to("Publish your plan data", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data", new_tab: true) %></p>
+      <p class="govuk-body-s">What you need to publish, when, and how to check it meets the standard.</p>
+      <p class="govuk-body-s">From GOV.UK</p>
+    </aside>
+  </div>
 </div>
