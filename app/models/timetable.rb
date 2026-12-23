@@ -7,6 +7,9 @@ class Timetable < ApplicationRecord
   belongs_to :organisation
   has_many :timetable_events, dependent: :destroy
 
+  audited
+  has_associated_audits
+
   enum :status, {
     draft: "draft",
     published: "published"

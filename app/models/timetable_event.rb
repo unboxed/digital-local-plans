@@ -7,6 +7,8 @@ class TimetableEvent < ApplicationRecord
 
   belongs_to :timetable
 
+  audited
+
   REQUIRED_TIMETABLE_EVENTS = YAML.load_file(
     Rails.root.join("config/required_timetable_events.yml")
   ).freeze
