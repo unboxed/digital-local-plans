@@ -7,7 +7,8 @@
       <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Enter dates for your timetable</h1>
       <%= govuk_tag(text: @status[:text], colour: @status[:colour]) %>
     </div>
-    <p class="govuk-body govuk-hint">The process of creating a local plan from commencement to adoption should take no longer than 30 months.</p>
+    <p class="govuk-body govuk-hint">Enter or edit milestones for your plan. This tool includes milestones based on the <%= govuk_link_to("local plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %>. Once you've exported a CSV, you can add additional milestones. The process of creating a local plan from commencement to adoption should take no longer than 30 months.</p>      
+    </div>
 
     <% if @plan_duration %>
       <div class="app-duration-ribbon govuk-body-s govuk-!-font-weight-bold">Your timetable is currently <%= @plan_duration %> months from commencement to adoption</div>
@@ -43,6 +44,20 @@
 
     <div class="govuk-!-margin-bottom-6 app-container-bottom-outline">
       <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Export data</h2>
+
+      <p class="govuk-body govuk-hint govuk-!-margin-top-2">
+        As part of the new plan-making regulations, LPAs need to upload plan timetable data to the National Planning Data platform.
+      </p>
+      <p class="govuk-body govuk-hint">
+        Use this service to:
+      </p>
+      <ul class="govuk-body govuk-hint">
+        <li>download your timetable as a CSV - you can open it and review before your upload it</li>
+        <li>open the Check and Provide service in a new tab</li>
+      </ul>
+      <p class="govuk-body govuk-hint">
+        You can upload your CSV in the new tab.
+      </p>
       <%= govuk_link_to(
             "Export and open Check and Provide service",
             timetable_timetable_exports_path(@timetable),
@@ -52,12 +67,6 @@
               open_in_new_tab: "https://provide.planning.data.gov.uk/"
             }
           ) %>
-      <p class="govuk-body govuk-hint govuk-!-margin-top-2">
-        This will export your timetable as a CSV and open the Check and Provide service in a new tab, where you can upload your CSV.
-      </p>
-      <p class="govuk-body-s govuk-hint">
-        If the service doesn't open, <%= govuk_link_to("go to Check and Provide (opens in new tab)", "https://provide.planning.data.gov.uk/", target: "_blank", rel: "noopener") %>.
-      </p>
     </div>
   </div>
 </div>

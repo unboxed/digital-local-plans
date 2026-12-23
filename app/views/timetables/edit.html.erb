@@ -1,12 +1,13 @@
-<%= content_for :page_title, "Enter details for your plan" %>
+<%= content_for :page_title, "Set up your plan" %>
 <%= content_for :before_content, govuk_back_link_to(home_path) %>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <div class="app-page-header">
-      <div class="app-page-header__title-row govuk-!-margin-bottom-6">
-        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Enter details for your plan</h1>
+      <div class="app-page-header__title-row govuk-!-margin-bottom-2">
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Set up your plan</h1>
       </div>
+      <p class="govuk-body govuk-!-margin-bottom-6">Enter details for your plan or joint plan. These form part of the <%= govuk_link_to("local plan dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-dataset", new_tab: true) %>. In the next step, you can add details for the <%= govuk_link_to("local plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %>.</p>
     </div>
 
     <%= render "form", form: @form, url: timetable_path(@timetable), method: :patch %>
