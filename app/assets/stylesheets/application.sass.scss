@@ -66,3 +66,25 @@
   padding-top: govuk-spacing(3);
   border-top: 5px solid $govuk-brand-colour;
 }
+
+.app-timeline__item {
+  position: relative;
+  margin-left: govuk-spacing(2);
+  padding: 0 0 govuk-spacing(6) govuk-spacing(4);
+  border-left: 5px solid $govuk-brand-colour;
+}
+
+.app-timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: $govuk-brand-colour;
+}
+
+.app-timeline__item:last-child {
+  padding-bottom: 0;
+}

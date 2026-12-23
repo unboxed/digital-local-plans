@@ -12,6 +12,11 @@ class TimetableEventsController < ApplicationController
     @event_form = EditTimetableEventForm.build_from_event(@timetable_event)
     @status = status
     @milestones = [@timetable_event.previous_milestone, @timetable_event.next_milestone].compact
+    @audits = Audited::Audit
+      .where(auditable_type: "TimetableEvent", auditable_id: @timetable_event.id, action: "update")
+      .includes(:user, :auditable)
+      .order(created_at: :desc)
+      .select { |audit| audit.audited_changes.key?("event_date") }
   end
 
   def update
