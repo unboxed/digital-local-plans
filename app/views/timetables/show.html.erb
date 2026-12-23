@@ -3,11 +3,12 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <div class="app-page-header__title-row">
-      <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Enter dates for your timetable</h1>
-      <%= govuk_tag(text: @status[:text], colour: @status[:colour]) %>
-    </div>
-    <p class="govuk-body govuk-hint">Enter or edit milestones for your plan. This tool includes milestones based on the <%= govuk_link_to("local plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %>. Once you've exported a CSV, you can add additional milestones. The process of creating a local plan from commencement to adoption should take no longer than 30 months.</p>      
+    <div class="app-page-header">
+      <div class="app-page-header__title-row govuk-!-margin-bottom-2">
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Enter dates for your timetable</h1>
+        <%= govuk_tag(text: @status[:text], colour: @status[:colour]) %>
+      </div>
+      <p class="govuk-body govuk-hint govuk-!-margin-bottom-6">Enter or edit milestones for your plan. This tool includes milestones based on the <%= govuk_link_to("local plan timetable dataset", "https://www.gov.uk/government/publications/publish-your-plan-data/publish-your-plan-data#plan-timetable-dataset", new_tab: true) %>. Once you've exported a CSV, you can add additional milestones. The process of creating a local plan from commencement to adoption should take no longer than 30 months.</p>
     </div>
 
     <% if @plan_duration %>
@@ -51,8 +52,8 @@
       <p class="govuk-body govuk-hint">
         Use this service to:
       </p>
-      <ul class="govuk-body govuk-hint">
-        <li>download your timetable as a CSV - you can open it and review before your upload it</li>
+      <ul class="govuk-list govuk-list--bullet govuk-hint">
+        <li>download your timetable as a CSV - you can open it and review it before you upload it</li>
         <li>open the Check and Provide service in a new tab</li>
       </ul>
       <p class="govuk-body govuk-hint">

@@ -12,7 +12,7 @@ The dev team assessed approaches to 'soft' validation when milestone dates do no
 
 ### Standard validations
 
-Uses the `ActiveModel::Validator` class applied to`Timetable`, given we need to validate across `timetable_events` which `belong_to` a given timetable instance. 
+Uses the `ActiveModel::Validator` class applied to`Timetable`, given we need to validate across `timetable_events` which `belong_to` a given timetable instance.
 
 `REQUIRED_GAPS` are defined within the Validator in an array of hashes holding two milestones (`from` and `to`), the `minimum_gap` and a label. A `maximum_gap` will need to be added to validate at-most 30 months from commencement to adoption.
 
@@ -20,7 +20,7 @@ Uses the `ActiveModel::Validator` class applied to`Timetable`, given we need to 
 
 `check_gaps` takes the timetable instance and iterates through each `REQUIRED_GAP` to calculate the gaps between the relevant events on the timetable. It should not throw an error if the dates have not yet been filled in, and it should not return any errors if the gap is sufficient.
 
-If the gap is insufficient, it will add an error to the timetable `:base` and set a payload in the Error object's `options` hash with the two milestone keys and arguments required for the error message (required_gap duration label and milestone names). 
+If the gap is insufficient, it will add an error to the timetable `:base` and set a payload in the Error object's `options` hash with the two milestone keys and arguments required for the error message (required_gap duration label and milestone names).
 
 Because we need the errors to display on the `timeline_events` themselves, they are copied to the relevant events in the save method on the `EditTimetableEventForm` and the save method returns false.
 
@@ -46,4 +46,4 @@ We will use the approach.
 
 ## Consequences
 
-The validator holds more logic than is conventional. Warnings live in memory and are not currently referenceable once the page has been refreshed. 
+The validator holds more logic than is conventional. Warnings live in memory and are not currently referenceable once the page has been refreshed.
