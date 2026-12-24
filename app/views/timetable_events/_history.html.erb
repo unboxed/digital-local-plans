@@ -1,0 +1,17 @@
+<h2 class="govuk-heading-s">History</h2>
+
+<% if audits.any? %>
+  <ol class="app-timeline">
+    <% audits.each do |audit| %>
+      <% changed_at = audit.created_at.in_time_zone("London") %>
+      <li class="app-timeline__item">
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-0"><%= event_date_change(audit) %></h3>
+        <p class="govuk-body-s govuk-!-margin-bottom-0 app-timeline__meta">
+          <%= tag.time(changed_at.strftime("%-d %B %Y"), datetime: changed_at.iso8601) %> &middot; <%= audit.user&.email || "Unknown user" %>
+        </p>
+      </li>
+    <% end %>
+  </ol>
+<% else %>
+  <p class="govuk-body-s">No changes have been made yet.</p>
+<% end %>
