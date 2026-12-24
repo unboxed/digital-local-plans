@@ -67,24 +67,49 @@
   border-top: 5px solid $govuk-brand-colour;
 }
 
-.app-timeline__item {
-  position: relative;
-  margin-left: govuk-spacing(2);
-  padding: 0 0 govuk-spacing(6) govuk-spacing(4);
-  border-left: 5px solid $govuk-brand-colour;
+.app-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+.app-timeline__item {
+  position: relative;
+  padding: 0 0 govuk-spacing(4) 26px;
+}
+
+// Grey line
 .app-timeline__item::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -10px;
-  width: 15px;
-  height: 15px;
+  top: 4px;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: $govuk-border-colour;
+}
+
+// Blue dot
+.app-timeline__item::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: $govuk-brand-colour;
 }
 
 .app-timeline__item:last-child {
   padding-bottom: 0;
+}
+
+.app-timeline__item:last-child::before {
+  display: none;
+}
+
+.app-timeline__meta {
+  color: $govuk-secondary-text-colour;
+  overflow-wrap: anywhere;
 }

@@ -17,7 +17,7 @@ class TimetableEventsController < ApplicationController
       .includes(:user, :auditable)
       .order(created_at: :desc)
       .select { |audit| audit.audited_changes.key?("event_date") }
-      .first(5)
+      .first(10)
   end
 
   def update
