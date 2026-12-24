@@ -7,6 +7,10 @@ DlpAdmin::Engine.routes.draw do
     patch :approve, on: :member
   end
 
+  resources :organisations, only: :index do
+    post :import, on: :collection
+  end
+
   resources :users, only: :index do
     member do
       patch :grant_admin, path: "grant-admin"

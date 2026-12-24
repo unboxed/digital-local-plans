@@ -10,5 +10,10 @@
             class: "govuk-link",
             aria: { current: current_page?(users_path) ? "page" : nil } %>
     </li>
+    <li>
+      <%= link_to "Organisations", organisations_path,
+            class: "govuk-link",
+            aria: { current: current_page?(users_path) ? "page" : nil } %>
+    </li>
   </ul>
 </nav>

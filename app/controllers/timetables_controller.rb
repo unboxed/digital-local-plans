@@ -34,7 +34,7 @@ class TimetablesController < ApplicationController
     @form = TimetableMetadataForm.new(timetable_metadata_params)
 
     if Timetables::InitializeTimetableWithEvents.call(timetable: @timetable, form: @form)
-      redirect_to home_path, flash: {success: "Timetable created"}
+      redirect_to home_path, flash: {success: "Plan and timetable initiated"}
     else
       render :new, status: :unprocessable_content
     end

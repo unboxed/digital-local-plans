@@ -22,10 +22,6 @@ Rails.application.routes.draw do
     resource :timetable_exports, only: %i[show]
   end
 
-  resources :organisations, only: :index do
-    post :import, on: :collection
-  end
-
   resources :timetable_events, only: %i[edit update]
 
   # Admin only. Signed-out users are sent to sign in;
