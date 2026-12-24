@@ -1,0 +1,44 @@
+<%= content_for :page_title, "Users" %>
+
+<h1 class="govuk-heading-l">Users</h1>
+
+<%= render "dlp_admin/shared/navigation" %>
+
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Email address</th>
+      <th scope="col" class="govuk-table__header">Organisation</th>
+      <th scope="col" class="govuk-table__header">Admin</th>
+      <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <% @users.each do |user| %>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell"><%= user.email %></td>
+        <td class="govuk-table__cell"><%= user.organisation.name %></td>
+        <td class="govuk-table__cell"><%= user.admin? ? "Yes" : "No" %></td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">
+          <% if user == current_user %>
+            <span class="govuk-hint govuk-!-margin-bottom-0">You</span>
+          <% elsif user.admin? %>
+            <%= button_to revoke_admin_user_path(user),
+                  method: :patch,
+                  class: "govuk-button govuk-button--warning govuk-!-margin-bottom-0",
+                  data: { module: "govuk-button" } do %>
+              Remove admin<span class="govuk-visually-hidden"> access for <%= user.email %></span>
+            <% end %>
+          <% else %>
+            <%= button_to grant_admin_user_path(user),
+                  method: :patch,
+                  class: "govuk-button govuk-button--secondary govuk-!-margin-bottom-0",
+                  data: { module: "govuk-button" } do %>
+              Make admin<span class="govuk-visually-hidden"> <%= user.email %></span>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -11,7 +11,8 @@ module DlpAdmin
       user.approve!
       ::UserMailer.with(user:).account_approved.deliver_later
 
-      redirect_to account_requests_path, notice: "#{user.email} has been approved and sent a link to set their password"
+      redirect_to account_requests_path,
+        flash: {success: "#{user.email} has been approved and sent a link to set their password"}
     end
   end
 end
