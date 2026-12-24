@@ -1,0 +1,5 @@
+Your request for an account with <%= @user.organisation.name %> has been approved.
+
+Set your password to start using the service:
+
+<%= edit_user_password_url(reset_password_token: @token) %>

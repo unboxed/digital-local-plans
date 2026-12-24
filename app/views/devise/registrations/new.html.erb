@@ -1,10 +1,10 @@
-<%= content_for :page_title, "Create an account" %>
+<%= content_for :page_title, "Request an account" %>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <div class="app-page-header">
       <div class="app-page-header__title-row govuk-!-margin-bottom-6">
-        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Create an account</h1>
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Request an account</h1>
       </div>
     </div>
 
@@ -28,18 +28,9 @@
                   hint: { text: "Your work email address" },
                   autocomplete: "email",
                   spellcheck: false %>
-
-            <%= f.govuk_password_field :password,
-                  label: { text: "Password", size: "m" },
-                  hint: (@minimum_password_length ? { text: "Must be at least #{@minimum_password_length} characters" } : {}),
-                  autocomplete: "new-password" %>
-
-            <%= f.govuk_password_field :password_confirmation,
-                  label: { text: "Confirm password", size: "m" },
-                  autocomplete: "new-password" %>
           </div>
         </div>
-        <%= f.govuk_submit "Create account" %>
+        <%= f.govuk_submit "Request account" %>
       </div>
     <% end %>
 
