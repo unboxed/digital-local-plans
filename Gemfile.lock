@@ -135,7 +135,7 @@ GEM
       railties (>= 6.0.0)
     csv (3.3.7)
     date (3.6.0)
-    debug (1.13.2)
+    debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
     devise (5.0.4)
@@ -321,7 +321,7 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.4.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
